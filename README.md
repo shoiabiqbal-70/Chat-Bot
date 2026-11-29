@@ -4,6 +4,9 @@ A document-based retrieval-augmented generation service with a browser workspace
 
 ## Local setup
 
+For the notebook-first development sequence, feature branches, commits, and
+pull requests, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 Use Python 3.12 and PostgreSQL for the document API.
 
 ```powershell
