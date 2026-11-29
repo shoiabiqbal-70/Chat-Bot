@@ -230,6 +230,7 @@ def test_filename_too_long():
         ("sample.txt", b"", TXT_MIME, 400),
         ("sample.txt", b"   \n\t", TXT_MIME, 400),
         ("sample.txt", b"\x00binary", TXT_MIME, 415),
+        ("sample.txt", b"hello\x01world", TXT_MIME, 415),
         ("sample.txt", b"\xff\xfe", TXT_MIME, 415),
         ("sample.pdf", b"%PDF-1.7", TXT_MIME, 415),
     ],

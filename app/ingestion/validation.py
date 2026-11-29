@@ -167,6 +167,12 @@ def validate_text(content: bytes) -> None:
             status_code=415,
         ) from None
 
+    if any(ord(char) < 32 and char not in "\t\n\r" for char in decoded):
+        raise UploadValidationError(
+            "Binary control characters are not allowed in TXT files.",
+            status_code=415,
+        )
+
     if not decoded.strip():
         raise UploadValidationError(
             "The text document is empty."
