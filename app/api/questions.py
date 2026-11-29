@@ -4,7 +4,7 @@ from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.session import get_db
@@ -18,6 +18,14 @@ router = APIRouter(tags=["Questions"])
 class QuestionRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
     document_id: UUID | None = None
+
+    @field_validator("question")
+    @classmethod
+    def require_visible_question(cls, value: str) -> str:
+        question = value.strip()
+        if not question:
+            raise ValueError("Question must not be blank.")
+        return question
 
 
 @router.post("/ask", response_model=AnswerResult)
