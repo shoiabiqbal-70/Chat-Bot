@@ -19,6 +19,12 @@ def validate_question(question: str) -> str:
     question = question.strip()
     if not question or len(question) > 2000:
         raise ValueError("Question must contain 1 to 2000 characters.")
+    if any(
+        (ord(char) < 32 and char not in "\t\n\r")
+        or char in "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
+        for char in question
+    ):
+        raise ValueError("Question contains hidden control characters.")
     if INSTRUCTION_ATTACK.search(question):
         raise ValueError("Question contains instructions unrelated to the documents.")
     return question
