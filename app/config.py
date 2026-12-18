@@ -1,4 +1,4 @@
-"""Application configuration loaded from environment variables."""
+﻿"""Application configuration loaded from environment variables."""
 
 from functools import lru_cache
 from typing import Literal
@@ -43,6 +43,9 @@ class Settings(BaseSettings):
     groq_api_key: SecretStr | None = None
     groq_model: str = "openai/gpt-oss-20b"
 
+# Tavily Web Search
+    tavily_api_key: SecretStr | None = None
+
     # RAG settings
     max_upload_size_mb: int = Field(default=20, ge=1, le=100)
     # Render overrides the default to keep uploads within its free memory tier.
@@ -58,3 +61,4 @@ def get_settings() -> Settings:
 
 
 settings = get_settings()
+
