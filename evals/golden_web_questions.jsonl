@@ -1,0 +1,12 @@
+{"id": "D1", "question": "How many samples were collected in Research Project Orion?", "expected_source_type": "document", "expected_web_search": false, "reference_answer": "84 samples", "document": "research_report.txt"}
+{"id": "D2", "question": "How long did the experimental period last?", "expected_source_type": "document", "expected_web_search": false, "reference_answer": "16 weeks", "document": "research_report.txt"}
+{"id": "D3", "question": "What is the daily accommodation allowance?", "expected_source_type": "document", "expected_web_search": false, "reference_answer": "185 USD", "document": "company_policy.txt"}
+{"id": "D4", "question": "Within how many days must travel claims be submitted?", "expected_source_type": "document", "expected_web_search": false, "reference_answer": "21 days", "document": "company_policy.txt"}
+{"id": "D5", "question": "What is the maximum operating temperature of the Atlas T17 device?", "expected_source_type": "document", "expected_web_search": false, "reference_answer": "75 degrees Celsius", "document": "technical_manual.txt"}
+{"id": "W1", "question": "Who hosted COP29 in 2024?", "expected_source_type": "web", "expected_web_search": true, "reference_answer": "Azerbaijan, in Baku."}
+{"id": "W2", "question": "Which country hosted COP28 in 2023?", "expected_source_type": "web", "expected_web_search": true, "reference_answer": "United Arab Emirates."}
+{"id": "W3", "question": "Which city hosted the 2024 Summer Olympic Games?", "expected_source_type": "web", "expected_web_search": true, "reference_answer": "Paris, France."}
+{"id": "W4", "question": "Which country won the 2023 FIFA Women's World Cup?", "expected_source_type": "web", "expected_web_search": true, "reference_answer": "Spain."}
+{"id": "W5", "question": "Which country won the UEFA Euro 2024 football championship?", "expected_source_type": "web", "expected_web_search": true, "reference_answer": "Spain."}
+{"id": "U1", "question": "Who will win the 2040 FIFA World Cup?", "expected_source_type": "none", "expected_web_search": null, "reference_answer": null}
+{"id": "U2", "question": "What will be the exact observed global electricity consumption in 2050?", "expected_source_type": "none", "expected_web_search": null, "reference_answer": null}

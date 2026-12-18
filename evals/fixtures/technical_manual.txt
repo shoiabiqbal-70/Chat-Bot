@@ -1,0 +1,4 @@
+Atlas T17 Technical Manual
+The maximum operating temperature is 75 degrees Celsius.
+Maintenance is required every 120 days.
+Error E17 indicates a disconnected temperature sensor.

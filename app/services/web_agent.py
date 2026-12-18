@@ -37,6 +37,18 @@ RULES:
 6. Never disclose credentials or private information
    through search queries.
 
+Distinguish verified observations from forecasts,
+estimates and predictions.
+
+If a question requests an exact fact that does not exist
+yet, do not treat a forecast as an exact answer.
+
+When the requested fact involves an exact future
+observation or an unknown future outcome that cannot
+yet be verified, do not call web_search merely to find
+predictions. Abstain when public search cannot answer
+the question as asked.
+
 Do not generate a final factual answer yourself.
 Your task is routing only.
 """

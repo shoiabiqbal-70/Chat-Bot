@@ -52,3 +52,58 @@ Read [EVAL.md](EVAL.md) for measured results and limitations. The model must be 
 ## Deployment
 
 Source Atlas serves the frontend and API from one FastAPI container. Visitors can create accounts and sign in; each account sees only its own documents and answers. `render.yaml` prepares a temporary Render Free demo, while a Docker Compose and Caddy stack is prepared for an Oracle Cloud Always Free VM with persistent uploads and HTTPS. See [DEPLOYMENT.md](DEPLOYMENT.md) for setup and Render's memory and storage limits. Existing documents can be moved to the evaluated chunk setting through `POST /api/documents/{id}/reindex` or the Reindex button in the browser workspace.
+
+<!-- ASSIGNMENT-07-START -->
+## Assignment 07 ? Agentic Web Search
+
+Source Atlas now supports agentic web search in addition to
+document-based retrieval-augmented generation.
+
+Users can upload their own supported PDF, DOCX and TXT documents
+and ask questions through the existing browser workspace.
+
+### New features
+
+- LLM-controlled web search using Groq function calling.
+- Tavily web search integration.
+- Document-first answer generation.
+- Separate document citations and web citations.
+- Evidence-based abstention.
+- Web search latency measurement.
+- General-purpose document evaluation.
+
+The LLM decides whether web search is needed through
+tool calling rather than a fixed similarity threshold.
+
+### Additional setup
+
+Create a Tavily API key and add it to the local .env file:
+
+    TAVILY_API_KEY=your_api_key
+
+Keep the existing Groq, Pinecone and Neon configurations.
+
+Start the application:
+
+    python -m uvicorn app.main:app --reload
+
+Open:
+
+    http://127.0.0.1:8000/app
+
+### Evaluation
+
+The evaluation fixtures are located in evals/fixtures/.
+They contain fictional research, business and technical documents.
+
+These documents are only used for reproducible testing.
+They do not restrict the documents users can upload.
+
+Upload and index the fixtures, then run:
+
+    python evals/run_web_evaluation.py
+
+Evaluation results are saved under evals/results/.
+
+See EVAL.md for measured performance and limitations.
+<!-- ASSIGNMENT-07-END -->

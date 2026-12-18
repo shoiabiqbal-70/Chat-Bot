@@ -331,3 +331,24 @@ def test_numbered_count_requires_selected_document(question):
     with pytest.raises(ValueError, match="Select a document"):
         asyncio.run(answer_service.answer_question(
             question, object(), object()))
+
+
+
+# Assignment 07: isolate document-only regression tests
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def mock_document_only_web_routing(monkeypatch):
+    async def fake_web_agent(question, document_context):
+        return {
+            "web_search_used": False,
+            "web_sources": [],
+            "web_search_latency_ms": 0.0
+        }
+
+    monkeypatch.setattr(
+        answer_service,
+        "run_web_agent",
+        fake_web_agent
+    )
