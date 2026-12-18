@@ -140,17 +140,100 @@ $('upload-form').addEventListener('submit', async (event) => {
   } catch (error) { $('upload-status').textContent = error.message; await refresh(); }
   finally { button.disabled = false; }
 });
+
+function renderWebEvidence(data) {
+  const container = $('web-evidence');
+
+  container.replaceChildren();
+
+  const sources = data.web_sources || [];
+  const citations = data.web_citations || [];
+
+  $('web-count').textContent = `(${sources.length})`;
+
+  if (!data.web_search_used || sources.length === 0) {
+    const message = document.createElement('p');
+
+    message.className = 'web-empty';
+
+    message.textContent = data.web_search_used
+      ? 'No web sources found.'
+      : 'Web search was not required.';
+
+    container.append(message);
+    return;
+  }
+
+  for (const source of sources) {
+    const card = document.createElement('div');
+    card.className = 'source web-source';
+
+    const title = document.createElement('p');
+    title.className = 'meta';
+
+    title.textContent =
+      (citations.includes(source.url) ? 'Cited - ' : '') +
+      (source.title || 'Web source');
+
+    const link = document.createElement('a');
+    link.className = 'web-link';
+    link.textContent = source.url;
+
+    try {
+      const url = new URL(source.url);
+
+      if (
+        ['http:', 'https:'].includes(url.protocol) &&
+        !url.username &&
+        !url.password
+      ) {
+        link.href = url.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+    } catch {
+      // Invalid URLs remain non-clickable.
+    }
+
+    const content = document.createElement('p');
+    content.textContent = source.content || '';
+
+    card.append(title, link, content);
+    container.append(card);
+  }
+}
+
 $('ask-form').addEventListener('submit', async (event) => {
   event.preventDefault(); const button = event.submitter; button.disabled = true;
   $('ask-status').textContent = 'Searching…'; $('answer').textContent = '';
-  $('chunk-count').textContent = ''; $('evidence').replaceChildren();
+  $('chunk-count').textContent = '';
+  $('evidence').replaceChildren();
+  $('web-count').textContent = '';
+  $('web-evidence').replaceChildren();
   // Remove prior citations before a new answer so evidence cannot be mixed.
   try {
     const data = await api('/api/ask', {method:'POST', headers:{'Content-Type':'application/json'},
       body:JSON.stringify({question:$('question').value,
         document_id:$('ask-document').value || null})});
-    $('ask-status').textContent = data.abstained ? 'No supported answer found.' : 'Answer grounded in retrieved passages.';
+    if (data.abstained) {
+      $('ask-status').textContent = data.web_search_used
+        ? 'No supported answer found after web search.'
+        : 'No supported document answer found.';
+    } else if (data.source_type === 'web') {
+      $('ask-status').textContent =
+        `Web answer - Search: ${(data.web_search_latency_ms / 1000).toFixed(2)} seconds`;
+    } else {
+      $('ask-status').textContent = 'Answer grounded in uploaded documents.';
+    }
     $('answer').textContent = data.answer;
+    renderWebEvidence(data);
+
+    if (!(data.chunks || []).length) {
+      const message = document.createElement('p');
+      message.className = 'web-empty';
+      message.textContent = 'No document chunks retrieved.';
+      $('evidence').append(message);
+    }
     $('chunk-count').textContent = `(${data.chunk_count})`;
     for (const chunk of data.chunks) {
       // Render every retrieved passage; mark only verified cited chunk IDs.

@@ -65,16 +65,26 @@
 
         <!-- Question results include both an answer and its source passages. -->
         <section class="panel ask-panel" aria-labelledby="ask-title">
-          <div class="panel-heading"><div class="panel-icon panel-icon-accent" aria-hidden="true">✦</div><div><h3 id="ask-title">Ask your documents</h3><p>Answers linked to the passages they came from</p></div></div>
+          <div class="panel-heading"><div class="panel-icon panel-icon-accent" aria-hidden="true">✦</div><div><h3 id="ask-title">Ask your documents and the web</h3><p>Document-first answers with intelligent web search</p></div></div>
           <form id="ask-form" class="ask-form">
             <div class="field"><label for="ask-document">Search in</label><select id="ask-document"><option value="">All documents</option></select><p class="field-help">Choose a file for questions about that document or its total figure and table counts.</p></div>
-            <div class="field"><label for="question">Your question</label><textarea id="question" maxlength="2000" required placeholder="What does this document say about…?"></textarea></div>
+            <div class="field"><label for="question">Your question</label><textarea id="question" maxlength="2000" required placeholder="Ask a question about your documents or the web…?"></textarea></div>
             <button class="primary-button ask-button" type="submit">Find answer <span aria-hidden="true">→</span></button>
           </form>
           <div class="answer-area"><p id="ask-status" class="status-text" role="status" aria-live="polite"></p><div id="answer" class="answer-text" aria-live="polite"></div></div>
-          <div class="evidence-heading"><h4>Source passages <span id="chunk-count" class="count-badge"></span></h4><span class="evidence-caption">Inspect what the answer used</span></div>
+          <div class="answer-sources"><section class="answer-source-group"><div class="evidence-heading"><h4>Document chunks <span id="chunk-count" class="count-badge"></span></h4><span class="evidence-caption">Inspect what the answer used</span></div>
           <!-- The browser builds passage nodes with textContent for safe display. -->
           <div id="evidence" class="evidence-list"></div>
+          </section>
+          <section class="answer-source-group">
+            <div class="evidence-heading">
+              <h4>Web sources
+                <span id="web-count" class="count-badge"></span>
+              </h4>
+            </div>
+            <div id="web-evidence" class="evidence-list"></div>
+          </section>
+          </div>
         </section>
       </div>
     </main>
